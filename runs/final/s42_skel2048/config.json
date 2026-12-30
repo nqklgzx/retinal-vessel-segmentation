@@ -1,0 +1,21 @@
+{
+  "expert": "skel2048",
+  "clahe": "none",
+  "norm": "div255",
+  "epochs": 20,
+  "patches_per_image": 2,
+  "batch_size": 4,
+  "lr": 0.0001,
+  "weight_decay": 1e-05,
+  "seed": 42,
+  "fold": -1,
+  "save_probs": false,
+  "out_dir": "runs\\final\\s42_skel2048",
+  "limit_train": 0,
+  "limit_val": 0,
+  "variant_dir": "raw",
+  "elapsed_train_seconds": 930.0596672000829,
+  "elapsed_eval_seconds": 116.04195419989992,
+  "train_images": 470,
+  "val_images": 120
+}

@@ -1,0 +1,21 @@
+{
+  "expert": "skel2048",
+  "clahe": "none",
+  "norm": "div255",
+  "epochs": 20,
+  "patches_per_image": 2,
+  "batch_size": 4,
+  "lr": 0.0001,
+  "weight_decay": 1e-05,
+  "seed": 43,
+  "fold": -1,
+  "save_probs": true,
+  "out_dir": "runs\\ablation\\A4_skel_raw_div255_20e2p_s43",
+  "limit_train": 0,
+  "limit_val": 0,
+  "variant_dir": "raw",
+  "elapsed_train_seconds": 982.939806700102,
+  "elapsed_eval_seconds": 133.7342852000147,
+  "train_images": 470,
+  "val_images": 120
+}

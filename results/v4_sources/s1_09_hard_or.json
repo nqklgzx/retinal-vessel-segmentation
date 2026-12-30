@@ -1,0 +1,8 @@
+{
+  "experiment": "S1.09",
+  "comparison": "Hard OR vs equal-area control",
+  "precision_delta": -0.06189,
+  "empty_gt_fp_delta": 47274,
+  "source": "D:/Computer Studying/python/人工智能临床应用实践/AI Research Vault/残差纠错评估.md",
+  "source_sha256": "7fdd36a14f7272d428060f9d3756f6cb2c18d233d48e28f70bd2884513932338"
+}

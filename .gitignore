@@ -1,0 +1,19 @@
+# Raw datasets & precomputed training caches (NEVER commit datasets!)
+datasets/
+cache/
+reproduce_out/
+
+# Large model checkpoints (hosted on GitHub Release v1.0.0-weights; keep runs/**/config.json)
+runs/**/*.pt
+
+# Large intermediate probability dumps
+*.npz
+
+# Python caches & editors
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

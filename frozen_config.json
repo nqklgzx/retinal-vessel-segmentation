@@ -1,0 +1,51 @@
+{
+  "frozen_at": "2026-12-04T21:06:00+08:00",
+  "git_commit": "a41954f",
+  "authorization": "User explicitly authorized one-shot FIVES Official 200-image Test evaluation after complete development freeze.",
+  "preprocessing": {
+    "clahe": "none",
+    "norm": "div255",
+    "global512_resize": "cv2.INTER_AREA"
+  },
+  "training": {
+    "architecture": "ResNet34 U-Net (smp.Unet, ImageNet encoder)",
+    "train_split": "splits/train_470_oof.csv (470 unique singletons)",
+    "dev_val_split": "splits/val_120.csv (120 unique images)",
+    "epochs": 20,
+    "patches_per_image": {"global512": 1, "full2048": 2, "skel2048": 2},
+    "lr": 0.0001,
+    "scheduler": "CosineAnnealingLR(T_max=20)",
+    "seeds": [42, 43, 44]
+  },
+  "routing": {
+    "expert3_target": "skel2048 (q33 union full-tree skeleton)",
+    "alpha": 0.25,
+    "tau": 0.50,
+    "r_conn": 1
+  },
+  "checkpoints": {
+    "global512": [
+      "runs/final/s42_global512/last_model.pt",
+      "runs/ablation/A3_global_raw_div255_20e1p_s43/last_model.pt",
+      "runs/final/s44_global512/last_model.pt"
+    ],
+    "full2048": [
+      "runs/final/s42_full2048/last_model.pt",
+      "runs/ablation/A3_full_raw_div255_20e2p_s43/last_model.pt",
+      "runs/final/s44_full2048/last_model.pt"
+    ],
+    "skel2048": [
+      "runs/final/s42_skel2048/last_model.pt",
+      "runs/ablation/A4_skel_raw_div255_20e2p_s43/last_model.pt",
+      "runs/final/s44_skel2048/last_model.pt"
+    ]
+  },
+  "dev_val120_3seed_summary": {
+    "E_full_dice": "0.9204 +/- 0.0006",
+    "E_full_cldice": "0.9209 +/- 0.0002",
+    "Routed_3Exp_dice": "0.9233 +/- 0.0005 (+0.0028)",
+    "Routed_3Exp_cldice": "0.9254 +/- 0.0007 (+0.0044)",
+    "Routed_3Exp_q33_8n": "0.7877 +/- 0.0060 (+0.0284)",
+    "Routed_3Exp_empty_gt_fp_by_seed": [0, 0, 5]
+  }
+}
