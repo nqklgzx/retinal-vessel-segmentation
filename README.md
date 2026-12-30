@@ -108,13 +108,13 @@ datasets/FIVES/
 
 ### 4.3 获取 9 份冻结模型权重（托管于 GitHub Release，约 840 MB）
 
-为保持 Git 仓库轻量与克隆速度，9 份冻结 `.pt` 权重按随机种子（`42 / 43 / 44`）分 3 包托管于本仓库 Release [`v1.0.0-weights`](https://github.com/nqklgzx/retinal-vessel-segmentation/releases/tag/v1.0.0-weights)：
+为保持 Git 仓库轻量与克隆速度，9 份冻结 `.pt` 权重（每份 `93.38 MB`）独立托管于本仓库 Release [`v1.0.0-weights`](https://github.com/nqklgzx/retinal-vessel-segmentation/releases/tag/v1.0.0-weights)：
 
 ```bash
-# 自动从 GitHub Release 下载、校验 SHA256 并解压到 runs/ 对应位置
+# 自动从 GitHub Release 逐个下载、校验 SHA-256 并放置到 runs/ 对应位置（支持断点跳过已完成文件）
 python download_weights.py
 
-# 仅检查本地 9 份权重是否齐全
+# 仅检查本地 9 份权重是否存在且 SHA-256 一致
 python download_weights.py --check-only
 ```
 
